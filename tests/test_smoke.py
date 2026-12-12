@@ -40,6 +40,20 @@ class SiteSmokeTests(unittest.TestCase):
         self.assertIn("/rais/blog.html", destinations)
         self.assertIn("/rais/sitemap.xml", destinations)
 
+    def test_prize_experience_is_present_and_honest(self):
+        html = (RAIS / "index.html").read_text(encoding="utf-8")
+        for marker in (
+            'id="prize-modal"',
+            'id="prize-wheel"',
+            'id="prize-spin"',
+            'id="prize-register"',
+            'Jogue com responsabilidade',
+            'prefers-reduced-motion',
+        ):
+            self.assertIn(marker, html)
+        self.assertNotIn('id="countdown-hours"', html)
+        self.assertNotIn('Oferta Expira em breve', html)
+
 
 if __name__ == "__main__":
     unittest.main()

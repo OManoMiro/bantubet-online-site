@@ -75,6 +75,87 @@
             }
         }
 
+        .prize-wheel {
+            width: min(72vw, 310px);
+            aspect-ratio: 1;
+            border-radius: 9999px;
+            position: relative;
+            margin: 0 auto;
+            background: conic-gradient(
+                #F5C300 0deg 60deg,
+                #111827 60deg 120deg,
+                #F5C300 120deg 180deg,
+                #111827 180deg 240deg,
+                #F5C300 240deg 300deg,
+                #111827 300deg 360deg
+            );
+            border: 8px solid #fff;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 35px rgba(245, 195, 0, 0.18);
+            transform: rotate(0deg);
+            will-change: transform;
+        }
+
+        .prize-wheel::after {
+            content: "";
+            position: absolute;
+            inset: 48%;
+            width: 28px;
+            height: 28px;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            background: #fff;
+            border: 7px solid #F5C300;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .wheel-pointer {
+            width: 0;
+            height: 0;
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-top: 22px solid #F5C300;
+            position: absolute;
+            top: -20px;
+            left: calc(50% - 13px);
+            z-index: 3;
+            filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+        }
+
+        .wheel-label {
+            position: absolute;
+            left: 50%;
+            width: 46%;
+            text-align: center;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            transform-origin: 0 155px;
+        }
+
+        .wheel-label:nth-child(1) { transform: rotate(30deg) translateX(-50%); }
+        .wheel-label:nth-child(2) { transform: rotate(90deg) translateX(-50%); }
+        .wheel-label:nth-child(3) { transform: rotate(150deg) translateX(-50%); }
+        .wheel-label:nth-child(4) { transform: rotate(210deg) translateX(-50%); }
+        .wheel-label:nth-child(5) { transform: rotate(270deg) translateX(-50%); }
+        .wheel-label:nth-child(6) { transform: rotate(330deg) translateX(-50%); }
+
+        .wheel-label span {
+            display: inline-block;
+            transform: translateY(25px);
+        }
+
+        #prize-modal[open] {
+            display: flex;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .prize-wheel {
+                transition: none !important;
+            }
+        }
+
     </style>
 
 </head>
@@ -214,9 +295,9 @@
           </li>
         </ul>
       </div>
-      <a href="https://bantubet.co.ao/affiliates/?btag=2389446_l374664" class="inline-block bg-[#F5C300] text-black font-black text-lg px-10 py-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
+      <button type="button" data-open-prize class="inline-block bg-[#F5C300] text-black font-black text-lg px-10 py-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-all">
         CRIAR CONTA AGORA E GANHAR BÔNUS
-      </a>
+      </button>
     </div>
 
 <div class="md:w-1/2 flex justify-center">
@@ -520,8 +601,8 @@
 
   <div class="max-w-5xl mx-auto bg-gray-900 rounded-[3rem] p-8 md:p-16 shadow-2xl border border-[#F5C300]/20 relative">
     
-    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-black px-6 py-2 rounded-full uppercase tracking-widest animate-pulse">
-      Oferta Expira em breve!
+    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#F5C300] text-black text-xs font-black px-6 py-2 rounded-full uppercase tracking-widest">
+      Bónus de Boas-vindas
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -544,32 +625,20 @@
           </li>
         </ul>
 
-        <a href="https://bantubet.co.ao/affiliates/?btag=2389446_l374664" 
+        <button type="button" data-open-prize
            class="inline-block w-full md:w-auto bg-[#F5C300] text-black font-black text-xl px-12 py-5 rounded-2xl hover:bg-yellow-400 hover:scale-105 transition-all shadow-[0_10px_40px_rgba(245,195,0,0.3)]">
           ATIVAR MEU BÓNUS AGORA 🔥
-        </a>
+        </button>
       </div>
 
       <div class="bg-white/5 rounded-3xl p-8 border border-white/10 text-center">
-        <p class="text-gray-400 text-sm uppercase mb-6">Esta oferta termina em:</p>
-
-        <div class="flex justify-center gap-4 mb-8">
-  <div class="bg-gray-800 w-16 h-20 rounded-xl flex flex-col items-center justify-center border border-white/10">
-    <span id="countdown-hours" class="text-white text-3xl font-black">00</span>
-    <span class="text-[10px] text-gray-500 uppercase">Horas</span>
-  </div>
-  <div class="text-[#F5C300] text-3xl font-black self-center">:</div>
-  <div class="bg-gray-800 w-16 h-20 rounded-xl flex flex-col items-center justify-center border border-white/10">
-    <span id="countdown-minutes" class="text-white text-3xl font-black">59</span>
-    <span class="text-[10px] text-gray-500 uppercase">Min</span>
-  </div>
-  <div class="text-[#F5C300] text-3xl font-black self-center">:</div>
-  <div class="bg-gray-800 w-16 h-20 rounded-xl flex flex-col items-center justify-center border border-white/10">
-    <span id="countdown-seconds" class="text-white text-3xl font-black">00</span>
-    <span class="text-[10px] text-gray-500 uppercase">Seg</span>
-  </div>
-</div>
-        
+        <p class="text-[#F5C300] text-sm font-black uppercase mb-3">Como ativar</p>
+        <ol class="mx-auto max-w-sm space-y-3 text-left text-sm text-gray-300">
+          <li><strong class="text-white">1.</strong> Revelar a oferta disponível</li>
+          <li><strong class="text-white">2.</strong> Criar ou entrar na sua conta</li>
+          <li><strong class="text-white">3.</strong> Confirmar elegibilidade e depósito</li>
+        </ol>
+        <p class="mt-5 text-xs text-gray-500">Aplicam-se os termos da promoção e os requisitos da plataforma.</p>
       
       </div>
 
@@ -747,9 +816,48 @@
   </div>
 </footer>
 
+    <div id="prize-modal" role="dialog" aria-modal="true" aria-labelledby="prize-modal-title" aria-describedby="prize-modal-description" class="fixed inset-0 z-[140] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+      <div class="relative w-full max-w-md rounded-[2rem] border border-[#F5C300]/30 bg-[#111827] p-5 text-center text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] sm:p-8">
+        <button id="prize-close" type="button" aria-label="Fechar oferta" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-xl text-gray-300 hover:border-[#F5C300] hover:text-[#F5C300] focus:outline-none focus:ring-2 focus:ring-[#F5C300]">
+          ×
+        </button>
 
+        <p class="mb-2 text-xs font-black uppercase tracking-[0.28em] text-[#F5C300]">Oferta de boas-vindas</p>
+        <h2 id="prize-modal-title" class="pr-10 text-2xl font-black sm:text-3xl">A sua oportunidade está pronta</h2>
+        <p id="prize-modal-description" class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-gray-400">
+          Revele a oferta disponível para novos jogadores elegíveis.
+        </p>
 
+        <div id="wheel-stage" class="relative mt-5 sm:mt-7">
+          <div class="wheel-pointer"></div>
+          <div id="prize-wheel" class="prize-wheel" aria-hidden="true">
+            <div class="wheel-label"><span>100% 1º depósito</span></div>
+            <div class="wheel-label"><span>Até 50.000 Kz</span></div>
+            <div class="wheel-label"><span>Bónus ativo</span></div>
+            <div class="wheel-label"><span>Boas-vindas</span></div>
+            <div class="wheel-label"><span>Oferta elegível</span></div>
+            <div class="wheel-label"><span>Bónus hoje</span></div>
+          </div>
+        </div>
 
+        <div id="wheel-status" aria-live="polite" class="mt-5 min-h-6 text-sm font-bold text-[#F5C300]">Pronta para revelar</div>
+
+        <button id="prize-spin" type="button" class="mt-3 w-full rounded-2xl bg-[#F5C300] px-6 py-4 text-base font-black text-black shadow-[0_12px_35px_rgba(245,195,0,0.22)] transition hover:-translate-y-0.5 hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#111827]">
+          Girar Agora
+        </button>
+
+        <div id="prize-result" class="mt-4 hidden rounded-2xl border border-[#F5C300]/30 bg-black/20 p-4">
+          <p class="text-xs font-black uppercase tracking-[0.2em] text-[#F5C300]">Oferta revelada</p>
+          <p class="mt-2 text-xl font-black">100% no 1º depósito</p>
+          <p class="mt-2 text-xs leading-relaxed text-gray-400">Elegibilidade, valor máximo e requisitos dependem dos termos da promoção ativa na plataforma.</p>
+          <a id="prize-register" href="https://bantubet.co.ao/affiliates/?btag=2389446_l374664" class="mt-4 block w-full rounded-2xl bg-[#F5C300] px-6 py-4 text-base font-black text-black hover:bg-yellow-400">
+            Receber Minha Oferta
+          </a>
+        </div>
+
+        <p class="mt-4 text-[11px] leading-relaxed text-gray-500">A oferta está sujeita a elegibilidade, validação e termos aplicáveis. +18. Jogue com responsabilidade.</p>
+      </div>
+    </div>
 
     <section id="consent-banner" class="fixed bottom-0 left-0 right-0 z-[110] hidden border-t border-white/10 bg-gray-950 px-4 py-4 text-white shadow-2xl" aria-label="Preferências de privacidade">
       <div class="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -871,31 +979,126 @@
     });
   });
 
-  function startCountdown() {
-    // Define o tempo da oferta (ex: 1 hora em segundos)
-    let totalSeconds = 3600; 
+  const prizeModal = document.getElementById('prize-modal');
+  const prizeClose = document.getElementById('prize-close');
+  const prizeSpin = document.getElementById('prize-spin');
+  const prizeWheel = document.getElementById('prize-wheel');
+  const prizeStatus = document.getElementById('wheel-status');
+  const prizeResult = document.getElementById('prize-result');
+  const prizeRegister = document.getElementById('prize-register');
+  let prizeTrigger = null;
+  let prizeSpinning = false;
 
-    const hElem = document.getElementById('countdown-hours');
-    const mElem = document.getElementById('countdown-minutes');
-    const sElem = document.getElementById('countdown-seconds');
-
-    setInterval(() => {
-      if (totalSeconds <= 0) totalSeconds = 3600; // Reinicia ao chegar a zero
-      
-      totalSeconds--;
-
-      const hours = Math.floor(totalSeconds / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      hElem.textContent = String(hours).padStart(2, '0');
-      mElem.textContent = String(minutes).padStart(2, '0');
-      sElem.textContent = String(seconds).padStart(2, '0');
-    }, 1000);
+  function prizeStorageGet(key) {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
   }
 
-  // Inicie a contagem
-  startCountdown();
+  function prizeStorageSet(key, value) {
+    try {
+      window.sessionStorage.setItem(key, value);
+    } catch (error) {
+      // The modal still works when storage is unavailable.
+    }
+  }
+
+  function showPrizeResult() {
+    prizeSpin.classList.add('hidden');
+    prizeResult.classList.remove('hidden');
+    prizeStatus.textContent = 'Oferta revelada';
+    prizeStatus.setAttribute('aria-live', 'polite');
+  }
+
+  function openPrizeModal(trigger) {
+    prizeTrigger = trigger || document.activeElement;
+    prizeModal.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    prizeStorageSet('bantubet_prize_opened', 'true');
+    trackEvent('prize_modal_open', { position: trigger ? 'cta' : 'auto' });
+
+    if (prizeStorageGet('bantubet_prize_revealed') === 'true') {
+      showPrizeResult();
+    }
+
+    requestAnimationFrame(() => prizeClose.focus());
+  }
+
+  function closePrizeModal() {
+    prizeModal.removeAttribute('open');
+    document.body.style.overflow = '';
+    prizeStorageSet('bantubet_prize_dismissed', 'true');
+    trackEvent('prize_modal_close', { revealed: prizeStorageGet('bantubet_prize_revealed') === 'true' });
+    if (prizeTrigger && typeof prizeTrigger.focus === 'function') {
+      prizeTrigger.focus();
+    }
+  }
+
+  prizeClose.addEventListener('click', closePrizeModal);
+
+  prizeModal.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closePrizeModal();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(prizeModal.querySelectorAll('button:not([hidden]), a[href]'))
+      .filter((element) => !element.classList.contains('hidden') && element.offsetParent !== null);
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  prizeSpin.addEventListener('click', () => {
+    if (prizeSpinning) return;
+    prizeSpinning = true;
+    prizeSpin.disabled = true;
+    prizeSpin.textContent = 'A revelar…';
+    prizeStatus.textContent = 'Preparando a sua oportunidade';
+    trackEvent('prize_spin_start', {});
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reducedMotion ? 700 : 5200;
+    const rotations = reducedMotion ? 1 : 7;
+    const targetRotation = rotations * 360 + 330;
+
+    prizeWheel.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.72, 0.12, 1)`;
+    prizeWheel.style.transform = `rotate(${targetRotation}deg)`;
+
+    window.setTimeout(() => {
+      prizeStorageSet('bantubet_prize_revealed', 'true');
+      prizeStatus.textContent = 'Prêmio revelado';
+      showPrizeResult();
+      trackEvent('prize_spin_complete', { prize: 'welcome_bonus_100_percent' });
+      prizeRegister.focus();
+    }, duration);
+  });
+
+  prizeRegister.addEventListener('click', () => {
+    trackEvent('prize_register_click', { prize: 'welcome_bonus_100_percent' });
+  });
+
+  document.querySelectorAll('[data-open-prize]').forEach((button) => {
+    button.addEventListener('click', () => openPrizeModal(button));
+  });
+
+  window.setTimeout(() => {
+    if (prizeStorageGet('bantubet_prize_dismissed') !== 'true' &&
+        prizeStorageGet('bantubet_prize_revealed') !== 'true') {
+      openPrizeModal(null);
+    }
+  }, 900);
 </script>
 
 
