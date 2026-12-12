@@ -49,6 +49,9 @@ class SiteSmokeTests(unittest.TestCase):
             'id="prize-register"',
             'Jogue com responsabilidade',
             'prefers-reduced-motion',
+            'Descubra o seu bónus hoje',
+            'Até 50.000 Kz',
+            'Ativar Minha Oferta',
         ):
             self.assertIn(marker, html)
         self.assertNotIn('id="countdown-hours"', html)

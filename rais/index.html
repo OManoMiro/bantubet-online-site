@@ -150,6 +150,47 @@
             display: flex;
         }
 
+        #prize-modal[open] > div {
+            animation: prize-modal-enter 320ms cubic-bezier(.16, 1, .3, 1);
+        }
+
+        @keyframes prize-modal-enter {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .prize-highlight {
+            background: linear-gradient(135deg, rgba(245, 195, 0, .16), rgba(245, 195, 0, .04));
+            box-shadow: inset 0 0 0 1px rgba(245, 195, 0, .35), 0 12px 35px rgba(245, 195, 0, .08);
+        }
+
+        .prize-wheel-wrap {
+            filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .35));
+        }
+
+        #prize-spin {
+            animation: prize-cta-pulse 2.4s ease-in-out infinite;
+        }
+
+        #prize-spin:disabled {
+            animation: none;
+        }
+
+        @keyframes prize-cta-pulse {
+            0%, 100% {
+                box-shadow: 0 12px 35px rgba(245, 195, 0, .22);
+            }
+            50% {
+                box-shadow: 0 12px 45px rgba(245, 195, 0, .38);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .prize-wheel {
                 transition: none !important;
@@ -822,13 +863,18 @@
           ×
         </button>
 
-        <p class="mb-2 text-xs font-black uppercase tracking-[0.28em] text-[#F5C300]">Oferta de boas-vindas</p>
-        <h2 id="prize-modal-title" class="pr-10 text-2xl font-black sm:text-3xl">A sua oportunidade está pronta</h2>
+        <p class="mb-2 text-xs font-black uppercase tracking-[0.28em] text-[#F5C300]">Oferta exclusiva de boas-vindas</p>
+        <h2 id="prize-modal-title" class="pr-10 text-2xl font-black sm:text-3xl">Descubra o seu bónus hoje</h2>
         <p id="prize-modal-description" class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-gray-400">
-          Revele a oferta disponível para novos jogadores elegíveis.
+          Revele uma vez o benefício disponível para novos jogadores elegíveis.
         </p>
 
-        <div id="wheel-stage" class="relative mt-5 sm:mt-7">
+        <div class="prize-highlight mx-auto mt-4 flex max-w-sm items-center justify-between rounded-2xl px-4 py-3">
+          <span class="text-left text-xs font-bold uppercase tracking-wider text-gray-300">Benefício destacado</span>
+          <strong class="text-xl font-black text-[#F5C300]">Até 50.000 Kz</strong>
+        </div>
+
+        <div id="wheel-stage" class="prize-wheel-wrap relative mt-5 sm:mt-6">
           <div class="wheel-pointer"></div>
           <div id="prize-wheel" class="prize-wheel" aria-hidden="true">
             <div class="wheel-label"><span>100% 1º depósito</span></div>
@@ -840,18 +886,27 @@
           </div>
         </div>
 
-        <div id="wheel-status" aria-live="polite" class="mt-5 min-h-6 text-sm font-bold text-[#F5C300]">Pronta para revelar</div>
+        <div class="mx-auto mt-4 flex max-w-sm justify-center gap-2 text-[10px] font-black uppercase tracking-wider text-gray-500">
+          <span class="text-[#F5C300]">1. Revelar</span>
+          <span>→</span>
+          <span>2. Registar</span>
+          <span>→</span>
+          <span>3. Ativar</span>
+        </div>
+
+        <div id="wheel-status" aria-live="polite" class="mt-3 min-h-6 text-sm font-bold text-[#F5C300]">Pronta para revelar</div>
 
         <button id="prize-spin" type="button" class="mt-3 w-full rounded-2xl bg-[#F5C300] px-6 py-4 text-base font-black text-black shadow-[0_12px_35px_rgba(245,195,0,0.22)] transition hover:-translate-y-0.5 hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#111827]">
-          Girar Agora
+          Revelar Meu Bónus
         </button>
 
-        <div id="prize-result" class="mt-4 hidden rounded-2xl border border-[#F5C300]/30 bg-black/20 p-4">
+        <div id="prize-result" class="prize-highlight mt-4 hidden rounded-2xl p-5">
           <p class="text-xs font-black uppercase tracking-[0.2em] text-[#F5C300]">Oferta revelada</p>
-          <p class="mt-2 text-xl font-black">100% no 1º depósito</p>
-          <p class="mt-2 text-xs leading-relaxed text-gray-400">Elegibilidade, valor máximo e requisitos dependem dos termos da promoção ativa na plataforma.</p>
+          <p class="mt-1 text-4xl font-black text-white">100%</p>
+          <p class="mt-1 text-lg font-black text-[#F5C300]">até 50.000 Kz no 1º depósito</p>
+          <p class="mt-3 text-xs leading-relaxed text-gray-400">A oferta depende da elegibilidade e da confirmação dos requisitos da promoção na plataforma.</p>
           <a id="prize-register" href="https://bantubet.co.ao/affiliates/?btag=2389446_l374664" class="mt-4 block w-full rounded-2xl bg-[#F5C300] px-6 py-4 text-base font-black text-black hover:bg-yellow-400">
-            Receber Minha Oferta
+            Ativar Minha Oferta
           </a>
         </div>
 
@@ -1064,12 +1119,12 @@
     if (prizeSpinning) return;
     prizeSpinning = true;
     prizeSpin.disabled = true;
-    prizeSpin.textContent = 'A revelar…';
-    prizeStatus.textContent = 'Preparando a sua oportunidade';
+    prizeSpin.textContent = 'A revelar a sua oferta…';
+    prizeStatus.textContent = 'Preparando o seu benefício';
     trackEvent('prize_spin_start', {});
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = reducedMotion ? 700 : 5200;
+    const duration = reducedMotion ? 700 : 4200;
     const rotations = reducedMotion ? 1 : 7;
     const targetRotation = rotations * 360 + 330;
 
