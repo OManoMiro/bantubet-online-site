@@ -42,13 +42,7 @@ class SiteSmokeTests(unittest.TestCase):
 
     def test_prize_experience_has_two_minute_expiry_notice(self):
         html = (RAIS / "index.html").read_text(encoding="utf-8")
-        registration_href = (
-            "https://snugo.bemobtrcks.com/go/0c631f9d-8d72-4ca3-8199-e60f2645c45d"
-            "?bid=[bid]&amp;clickid=[clickid]&amp;campaignid=[campaignid]"
-            "&amp;campaignname=[campaignname]&amp;siteid=[siteid]&amp;category=[category]"
-            "&amp;connection=[connection]&amp;os=[operatingsystem]&amp;device=[device]"
-            "&amp;browser=[browser]&amp;country=[cc]&amp;language=[language]"
-        )
+        registration_href = "https://snugo.bemobtrcks.com/click"
         for marker in (
             'id="prize-modal"',
             'id="prize-wheel"',
