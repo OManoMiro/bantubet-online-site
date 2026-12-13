@@ -63,6 +63,10 @@ class SiteSmokeTests(unittest.TestCase):
         self.assertEqual(html.count(f'href="{registration_href}"'), 8)
         self.assertEqual(html.count('href="https://bantubet.co.ao/affiliates/?btag=2389446_l374664"'), 1)
         self.assertNotIn("https://sshortly1.com/registo.bantubet.co.ao", html)
+        modal_panel = html.split('id="prize-modal"', 1)[1].split('</div>', 1)[0]
+        for modal_class in ('max-h-[calc(100dvh-2rem)]', 'overflow-y-auto', 'overscroll-contain'):
+            self.assertIn(modal_class, modal_panel)
+        self.assertLess(html.index('id="prize-register"'), html.index('id="bonus-expiry-alert"'))
 
 
 if __name__ == "__main__":

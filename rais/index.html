@@ -858,7 +858,7 @@
 </footer>
 
     <div id="prize-modal" role="dialog" aria-modal="true" aria-labelledby="prize-modal-title" aria-describedby="prize-modal-description" class="fixed inset-0 z-[140] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
-      <div class="relative w-full max-w-md rounded-[2rem] border border-[#F5C300]/30 bg-[#111827] p-5 text-center text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] sm:p-8">
+      <div class="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[2rem] border border-[#F5C300]/30 bg-[#111827] p-5 text-center text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] sm:p-8">
         <button id="prize-close" type="button" aria-label="Fechar oferta" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-xl text-gray-300 hover:border-[#F5C300] hover:text-[#F5C300] focus:outline-none focus:ring-2 focus:ring-[#F5C300]">
           ×
         </button>
@@ -905,14 +905,14 @@
           <p class="mt-1 text-4xl font-black text-white">100%</p>
           <p class="mt-1 text-lg font-black text-[#F5C300]">até 50.000 Kz no 1º depósito</p>
           <p class="mt-3 text-xs leading-relaxed text-gray-400">A oferta depende da elegibilidade e da confirmação dos requisitos da promoção na plataforma.</p>
+          <a id="prize-register" href="https://snugo.bemobtrcks.com/click" class="mt-4 block w-full rounded-2xl bg-[#F5C300] px-6 py-4 text-base font-black text-black hover:bg-yellow-400">
+            Ativar Minha Oferta
+          </a>
           <div id="bonus-expiry-alert" role="timer" aria-live="off" class="mt-4 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-center">
             <p id="bonus-expiry-message" class="text-sm font-bold text-red-200">O bónus do 1.º depósito está prestes a expirar.</p>
             <p class="mt-1 text-sm text-gray-200">Tempo restante: <span id="bonus-expiry-countdown" class="font-black tabular-nums text-[#F5C300]">02:00</span></p>
             <p class="mt-1 text-[11px] text-gray-400">O prazo começa quando a oferta é revelada.</p>
           </div>
-          <a id="prize-register" href="https://snugo.bemobtrcks.com/click" class="mt-4 block w-full rounded-2xl bg-[#F5C300] px-6 py-4 text-base font-black text-black hover:bg-yellow-400">
-            Ativar Minha Oferta
-          </a>
         </div>
 
         <p class="mt-4 text-[11px] leading-relaxed text-gray-500">A oferta está sujeita a elegibilidade, validação e termos aplicáveis. +18. Jogue com responsabilidade.</p>
