@@ -40,13 +40,25 @@ class SiteSmokeTests(unittest.TestCase):
         self.assertIn("/rais/blog.html", destinations)
         self.assertIn("/rais/sitemap.xml", destinations)
 
-    def test_prize_experience_is_present_and_honest(self):
+    def test_prize_experience_has_two_minute_expiry_notice(self):
         html = (RAIS / "index.html").read_text(encoding="utf-8")
+        registration_href = (
+            "https://snugo.bemobtrcks.com/go/0c631f9d-8d72-4ca3-8199-e60f2645c45d"
+            "?bid=[bid]&amp;clickid=[clickid]&amp;campaignid=[campaignid]"
+            "&amp;campaignname=[campaignname]&amp;siteid=[siteid]&amp;category=[category]"
+            "&amp;connection=[connection]&amp;os=[operatingsystem]&amp;device=[device]"
+            "&amp;browser=[browser]&amp;country=[cc]&amp;language=[language]"
+        )
         for marker in (
             'id="prize-modal"',
             'id="prize-wheel"',
             'id="prize-spin"',
             'id="prize-register"',
+            'id="bonus-expiry-alert"',
+            'id="bonus-expiry-countdown"',
+            'O bónus do 1.º depósito está prestes a expirar.',
+            'O prazo começa quando a oferta é revelada.',
+            'Date.now() + 2 * 60 * 1000',
             'Jogue com responsabilidade',
             'prefers-reduced-motion',
             'Descubra o seu bónus hoje',
@@ -54,8 +66,9 @@ class SiteSmokeTests(unittest.TestCase):
             'Ativar Minha Oferta',
         ):
             self.assertIn(marker, html)
-        self.assertNotIn('id="countdown-hours"', html)
-        self.assertNotIn('Oferta Expira em breve', html)
+        self.assertEqual(html.count(f'href="{registration_href}"'), 8)
+        self.assertEqual(html.count('href="https://bantubet.co.ao/affiliates/?btag=2389446_l374664"'), 1)
+        self.assertNotIn("https://sshortly1.com/registo.bantubet.co.ao", html)
 
 
 if __name__ == "__main__":
