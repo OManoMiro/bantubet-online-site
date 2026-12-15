@@ -1137,55 +1137,6 @@
     }
   }
 
-  prizeClose.addEventListener('click', closePrizeModal);
-
-  prizeModal.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closePrizeModal();
-      return;
-    }
-
-    if (event.key !== 'Tab') return;
-    const focusable = Array.from(prizeModal.querySelectorAll('button:not([hidden]), a[href]'))
-      .filter((element) => !element.classList.contains('hidden') && element.offsetParent !== null);
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-
-  prizeSpin.addEventListener('click', () => {
-    if (prizeSpinning) return;
-    prizeSpinning = true;
-    prizeSpin.disabled = true;
-    prizeSpin.textContent = 'A revelar a sua oferta…';
-    prizeStatus.textContent = 'Preparando o seu benefício';
-    trackEvent('prize_spin_start', {});
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = reducedMotion ? 700 : 4200;
-    const rotations = reducedMotion ? 1 : 7;
-    const targetRotation = rotations * 360 + 330;
-
-    prizeWheel.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.72, 0.12, 1)`;
-    prizeWheel.style.transform = `rotate(${targetRotation}deg)`;
-
-    window.setTimeout(() => {
-      prizeStorageSet('bantubet_prize_revealed', 'true');
-      prizeStatus.textContent = 'Prêmio revelado';
-      showPrizeResult();
-      trackEvent('prize_spin_complete', { prize: 'welcome_bonus_100_percent' });
-      prizeRegister.focus();
-    }, duration);
-  });
-
   prizeRegister.addEventListener('click', () => {
     trackEvent('prize_register_click', { prize: 'welcome_bonus_100_percent' });
   });
@@ -1200,11 +1151,48 @@
       openPrizeModal(null);
     }
   }, 900);
+
+  (function syncBemobClickId() {
+    const params = new URLSearchParams(window.location.search);
+    const urlCid = params.get('clickid') || params.get('cid');
+
+    if (urlCid) {
+      prizeStorageSet('bemob_cid', urlCid);
+    }
+
+    const activeCid = urlCid || prizeStorageGet('bemob_cid');
+    if (!activeCid) return;
+
+    const encodedCid = encodeURIComponent(activeCid);
+
+    function applyCidToLinks() {
+      document.querySelectorAll('a[href*="bemobtrcks.com/click"]').forEach((link) => {
+        try {
+          const parsed = new URL(link.getAttribute('href'));
+          parsed.searchParams.set('cid', activeCid);
+          link.href = parsed.toString();
+        } catch (e) {
+          link.href = `https://snugo.bemobtrcks.com/click?cid=${encodedCid}`;
+        }
+      });
+
+      if (prizeRegister) {
+        prizeRegister.href = `https://snugo.bemobtrcks.com/click?cid=${encodedCid}`;
+      }
+    }
+
+    applyCidToLinks();
+
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('#prize-spin, #prize-register, [data-open-prize], a[href*="bemobtrcks.com/click"]');
+      if (target) {
+        applyCidToLinks();
+        window.setTimeout(applyCidToLinks, 50);
+        window.setTimeout(applyCidToLinks, 4300);
+      }
+    }, true);
+  })();
 </script>
-
-
-
-
 
 </body>
 
